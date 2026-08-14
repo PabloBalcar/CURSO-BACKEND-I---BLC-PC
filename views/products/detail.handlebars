@@ -1,0 +1,110 @@
+<div class="detalle">
+
+    <h1>{{producto.title}}</h1>
+
+    {{#if producto.thumbnails.length}}
+
+        {{#each producto.thumbnails}}
+
+            <img
+                src="/images/{{this}}"
+                alt="{{../producto.title}}"
+            >
+
+        {{/each}}
+
+    {{/if}}
+
+    <div class="producto-info">
+
+        <p>
+            <strong>Descripción:</strong>
+            {{producto.description}}
+        </p>
+
+        <span class="categoria">
+            {{producto.category}}
+        </span>
+
+        <p class="precio">
+            ${{producto.price}}
+        </p>
+
+        <p class="stock">
+            Stock disponible: {{producto.stock}}
+        </p>
+
+        <p>
+            <strong>Código:</strong>
+            {{producto.code}}
+        </p>
+
+        <div class="acciones">
+
+            <button
+                class="boton"
+                onclick="agregarAlCarrito('{{producto._id}}')"
+            >
+                Agregar al carrito
+            </button>
+
+            <a
+                href="/carts/6a7e1b1996359bf820a12ebe"
+                class="boton"
+            >
+                Ver carrito
+            </a>
+
+            <a
+                href="/products"
+                class="boton"
+            >
+                Volver a productos
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+    async function agregarAlCarrito(productId) {
+
+        try {
+
+            const carritoId = "6a7e1b1996359bf820a12ebe";
+
+            const response = await fetch(
+                `/api/carts/${carritoId}/products/${productId}`,
+                {
+                    method: "POST"
+                }
+            );
+
+            const data = await response.json();
+
+            if (response.ok) {
+
+                alert("Producto agregado al carrito");
+
+            } else {
+
+                alert(
+                    data.message ||
+                    "Error al agregar el producto"
+                );
+
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+            alert("Error al conectar con el servidor");
+
+        }
+
+    }
+</script>

@@ -1,0 +1,138 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #222;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header {
+    background-color: #111827;
+    padding: 20px 0;
+    margin-bottom: 40px;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.cart-link {
+    color: white;
+    text-decoration: none;
+    background-color: #2563eb;
+    padding: 10px 16px;
+    border-radius: 8px;
+}
+
+.cart-link:hover {
+    background-color: #1d4ed8;
+}
+
+h1 {
+    margin-bottom: 30px;
+    font-size: 32px;
+}
+
+h2 {
+    margin-bottom: 12px;
+}
+
+.productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.producto-card {
+    background-color: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.producto-card p {
+    margin: 8px 0;
+}
+
+.precio {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 15px 0 !important;
+}
+
+.boton {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 16px;
+    background-color: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.boton:hover {
+    background-color: #1d4ed8;
+}
+
+.paginacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin: 35px 0;
+}
+
+.paginacion a {
+    text-decoration: none;
+    color: white;
+    background-color: #111827;
+    padding: 10px 16px;
+    border-radius: 8px;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 60px;
+    padding: 25px;
+    color: #666;
+}
+.productos-header {
+    margin-bottom: 30px;
+}
+
+.productos-header p {
+    color: #666;
+    margin-top: 8px;
+}
+
+.descripcion {
+    color: #555;
+    min-height: 45px;
+}
+
+.producto-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #555;
+    font-size: 14px;
+}

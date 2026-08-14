@@ -1,0 +1,129 @@
+<h1>BLC PC - Productos en tiempo real</h1>
+
+<div id="productos"></div>
+
+<hr>
+
+<h2>Agregar producto</h2>
+
+<form id="formAgregarProducto">
+
+    <input type="text" id="title" placeholder="Título" required>
+
+    <input type="text" id="description" placeholder="Descripción" required>
+
+    <input type="text" id="code" placeholder="Código" required>
+
+    <input type="number" id="price" placeholder="Precio" required>
+
+    <input type="number" id="stock" placeholder="Stock" required>
+
+    <input type="text" id="category" placeholder="Categoría" required>
+
+    <input type="text" id="thumbnails" placeholder="Imagen">
+
+    <button type="submit">
+        Agregar producto
+    </button>
+
+</form>
+
+<hr>
+
+<h2>Eliminar producto</h2>
+
+<form id="formEliminarProducto">
+
+    <input
+        type="text"
+        id="productoId"
+        placeholder="ID del producto"
+        required
+    >
+
+    <button type="submit">
+        Eliminar producto
+    </button>
+
+</form>
+
+<script src="/socket.io/socket.io.js"></script>
+
+<script>
+    const socket = io();
+
+    const productosContainer = document.getElementById("productos");
+
+    // Recibir productos del servidor
+    socket.on("productos", (productos) => {
+
+        productosContainer.innerHTML = "";
+
+        productos.forEach((producto) => {
+
+            const div = document.createElement("div");
+
+            div.innerHTML = `
+                <h2>${producto.title}</h2>
+
+                <p>${producto.description}</p>
+
+                <p><strong>Precio:</strong> $${producto.price}</p>
+
+                <p><strong>Stock:</strong> ${producto.stock}</p>
+
+                <p><strong>Categoría:</strong> ${producto.category}</p>
+
+                <p><strong>ID:</strong> ${producto._id}</p>
+
+                <hr>
+            `;
+
+            productosContainer.appendChild(div);
+        });
+    });
+
+    // Agregar producto
+    document
+        .getElementById("formAgregarProducto")
+        .addEventListener("submit", (event) => {
+
+            event.preventDefault();
+
+            const producto = {
+                title: document.getElementById("title").value,
+                description: document.getElementById("description").value,
+                code: document.getElementById("code").value,
+                price: Number(document.getElementById("price").value),
+                stock: Number(document.getElementById("stock").value),
+                category: document.getElementById("category").value,
+                thumbnails: [
+                    document.getElementById("thumbnails").value
+                ],
+                status: true
+            };
+
+            socket.emit("agregarProducto", producto);
+
+            event.target.reset();
+        });
+
+    // Eliminar producto
+    document
+        .getElementById("formEliminarProducto")
+        .addEventListener("submit", (event) => {
+
+            event.preventDefault();
+
+            const productoId =
+                document.getElementById("productoId").value;
+
+            socket.emit("eliminarProducto", productoId);
+
+            event.target.reset();
+        });
+
+    socket.on("connect", () => {
+        console.log("Conectado a Socket.io");
+    });
+</script>

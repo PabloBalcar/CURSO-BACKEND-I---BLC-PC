@@ -1,0 +1,185 @@
+<div class="detalle">
+
+    <h1>Mi carrito</h1>
+
+    <p>
+        <strong>ID del carrito:</strong>
+        {{carrito._id}}
+    </p>
+
+    <hr>
+
+    {{#if carrito.products.length}}
+
+        {{#each carrito.products}}
+
+            <div class="carrito-item">
+
+                <h2>{{this.product.title}}</h2>
+
+                <p>
+                    <strong>Descripción:</strong>
+                    {{this.product.description}}
+                </p>
+
+                <p class="precio">
+                    ${{this.product.price}}
+                </p>
+
+                <p class="stock">
+                    Cantidad: {{this.quantity}}
+                </p>
+
+                <p>
+                    <strong>Categoría:</strong>
+                    {{this.product.category}}
+                </p>
+
+                <div class="acciones">
+
+                    <button
+                        class="btn btn-danger"
+                        onclick="eliminarProducto(
+                            '{{../carrito._id}}',
+                            '{{this.product._id}}'
+                        )"
+                    >
+                        Eliminar producto
+                    </button>
+
+                </div>
+
+            </div>
+
+        {{/each}}
+
+        <div class="acciones">
+
+            <button
+                class="btn btn-danger"
+                onclick="vaciarCarrito('{{carrito._id}}')"
+            >
+                Vaciar carrito
+            </button>
+
+            <a
+                href="/products"
+                class="btn"
+            >
+                Seguir comprando
+            </a>
+
+        </div>
+
+    {{else}}
+
+        <div class="vacio">
+
+            <h2>El carrito está vacío</h2>
+
+            <p>
+                Todavía no agregaste ningún producto.
+            </p>
+
+            <a
+                href="/products"
+                class="btn"
+            >
+                Ver productos
+            </a>
+
+        </div>
+
+    {{/if}}
+
+</div>
+
+
+<script>
+
+    async function eliminarProducto(carritoId, productoId) {
+
+        try {
+
+            const response = await fetch(
+                `/api/carts/${carritoId}/products/${productoId}`,
+                {
+                    method: "DELETE"
+                }
+            );
+
+            const data = await response.json();
+
+            if (response.ok) {
+
+                alert("Producto eliminado del carrito");
+
+                location.reload();
+
+            } else {
+
+                alert(
+                    data.message ||
+                    "Error al eliminar el producto"
+                );
+
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+            alert("Error al conectar con el servidor");
+
+        }
+
+    }
+
+
+    async function vaciarCarrito(carritoId) {
+
+        try {
+
+            const confirmar = confirm(
+                "¿Seguro que querés vaciar el carrito?"
+            );
+
+            if (!confirmar) {
+                return;
+            }
+
+            const response = await fetch(
+                `/api/carts/${carritoId}`,
+                {
+                    method: "DELETE"
+                }
+            );
+
+            const data = await response.json();
+
+            if (response.ok) {
+
+                alert("Carrito vaciado correctamente");
+
+                location.reload();
+
+            } else {
+
+                alert(
+                    data.message ||
+                    "Error al vaciar el carrito"
+                );
+
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+            alert("Error al conectar con el servidor");
+
+        }
+
+    }
+
+</script>

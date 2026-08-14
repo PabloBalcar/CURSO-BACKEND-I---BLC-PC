@@ -1,0 +1,85 @@
+<h1>BLC PC - Productos</h1>
+
+{{#if productos.length}}
+
+    <div class="productos-grid">
+
+        {{#each productos}}
+
+            <div class="producto-card">
+
+                {{#if this.thumbnails.[0]}}
+                    <img
+                        src="/images/{{this.thumbnails.[0]}}"
+                        alt="{{this.title}}"
+                        class="producto-imagen"
+                    >
+                {{/if}}
+
+                <div class="producto-info">
+
+                    <h2>{{this.title}}</h2>
+
+                    <p>{{this.description}}</p>
+
+                    <span class="categoria">
+                        {{this.category}}
+                    </span>
+
+                    <p class="precio">
+                        ${{this.price}}
+                    </p>
+
+                    <p class="stock">
+                        Stock disponible: {{this.stock}}
+                    </p>
+
+                    <a
+                        href="/products/{{this._id}}"
+                        class="boton"
+                    >
+                        Ver producto
+                    </a>
+
+                </div>
+
+            </div>
+
+        {{/each}}
+
+    </div>
+
+{{else}}
+
+    <div class="vacio">
+        <h2>No hay productos disponibles.</h2>
+    </div>
+
+{{/if}}
+
+
+<div class="paginacion">
+
+    {{#if hasPrevPage}}
+        <a
+            href="/products?page={{prevPage}}"
+            class="boton"
+        >
+            ← Página anterior
+        </a>
+    {{/if}}
+
+    <span>
+        Página {{page}} de {{totalPages}}
+    </span>
+
+    {{#if hasNextPage}}
+        <a
+            href="/products?page={{nextPage}}"
+            class="boton"
+        >
+            Página siguiente →
+        </a>
+    {{/if}}
+
+</div>
